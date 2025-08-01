@@ -1,0 +1,261 @@
+<form [formGroup]="inscripcionForm" (ngSubmit)="onSubmit()" class="formulario-inscripcion">
+  <!-- DATOS PERSONALES DEL ALUMNO -->
+<h3>TALLER CULTURAL</h3>
+  <br>
+  <div class="campo">
+    <p class="espacio">Seleccione el taller al cual se quiere inscribir</p>
+   <mat-form-field appearance="fill">
+  <mat-label>Taller</mat-label>
+  <mat-select formControlName="taller_id" required>
+    <mat-option [value]="1">Taller de guitarra</mat-option>
+    <mat-option [value]="2">Taller de dibujo infantil</mat-option>
+    <mat-option [value]="3">Taller de musica y solfeo</mat-option>
+     <mat-option [value]="4">Taller de fotografia</mat-option>
+      <mat-option [value]="5">Taller de danza folclorica</mat-option>
+       <mat-option [value]="6">Taller de ballet clasico</mat-option>
+        <mat-option [value]="7">Taller de decoracion en ceramica</mat-option>
+         <mat-option [value]="8">Taller de marimba</mat-option>
+          <mat-option [value]="9">Taller de dibujo y pintura</mat-option>
+  </mat-select>
+</mat-form-field>
+
+  </div>
+  <h3>DATOS PERSONALES DEL ALUMNO</h3>
+  <br>
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Apellido paterno</mat-label>
+        <input matInput formControlName="apellido_paterno">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Apellido materno</mat-label>
+        <input matInput formControlName="apellido_materno">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre(s)</mat-label>
+        <input matInput formControlName="nombres">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de nacimiento</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fecha_nacimiento">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Edad</mat-label>
+        <mat-select formControlName="edad">
+          <mat-option *ngFor="let edad of edad" [value]="edad">{{ edad }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Sexo</mat-label>
+        <mat-select formControlName="sexo">
+          <mat-option value="Femenino">Femenino</mat-option>
+          <mat-option value="Masculino">Masculino</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="numero_telefono">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono de casa</mat-label>
+        <input matInput formControlName="numero_casa">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- DATOS MÉDICOS DEL ALUMNO -->
+  <h3>DATOS MÉDICOS DEL ALUMNO</h3>
+  <br>
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de sangre</mat-label>
+        <mat-select formControlName="tipo_sangre">
+          <mat-option *ngFor="let tipo of tipo_sangre" [value]="tipo">{{ tipo }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>¿Alergia?</mat-label>
+        <mat-select formControlName="alergia">
+          <mat-option *ngFor="let a of alergia" [value]="a">{{ a }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Descripción de alergia</mat-label>
+    <input matInput formControlName="alergia_descripcion">
+  </mat-form-field>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>¿Tratamiento médico?</mat-label>
+        <mat-select formControlName="tratamiento_medico">
+          <mat-option *ngFor="let t of tratamiento_medico" [value]="t">{{ t }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Descripción del tratamiento</mat-label>
+        <input matInput formControlName="tratamiento_descripcion">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>¿Enfermedad crónica?</mat-label>
+        <mat-select formControlName="enfermedad_cronica">
+          <mat-option *ngFor="let e of enfermedades" [value]="e">{{ e }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Descripción de la enfermedad</mat-label>
+        <input matInput formControlName="enfermedad_descripcion">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Tutor de emergencia</mat-label>
+        <input matInput formControlName="tutor_emergencia">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono emergencia</mat-label>
+        <input matInput formControlName="telefono_emergencia">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- DATOS ACADÉMICOS -->
+  <h3>DATOS ACADÉMICOS DEL ALUMNO</h3>
+  <br>
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>¿Estudia?</mat-label>
+        <mat-select formControlName="estudio_alumno">
+          <mat-option *ngFor="let e of estudios" [value]="e">{{ e }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Grado de estudio</mat-label>
+        <input matInput formControlName="grado_estudio">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Institución educativa</mat-label>
+        <mat-select formControlName="institucion_educativa">
+          <mat-option *ngFor="let escuela of escuelas" [value]="escuela">{{ escuela }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Otra escuela</mat-label>
+        <input matInput formControlName="escuela_nueva">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Estado</mat-label>
+    <mat-select formControlName="estado">
+      <mat-option *ngFor="let estado of estados" [value]="estado">{{ estado }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- DATOS DEL TUTOR -->
+  <h3>DATOS DEL TUTOR O RESPONSABLE</h3>
+  <br>
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Apellido paterno</mat-label>
+        <input matInput formControlName="apellido_paterno_tutor">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Apellido materno</mat-label>
+        <input matInput formControlName="apellido_materno_tutor">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre(s)</mat-label>
+        <input matInput formControlName="nombres_tutor">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Teléfono</mat-label>
+        <input matInput formControlName="numero_telefonico">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Correo</mat-label>
+        <input matInput formControlName="correo">
+      </mat-form-field>
+    </div>
+    <div class="campo">
+      <mat-form-field appearance="outline">
+        <mat-label>Domicilio</mat-label>
+        <input matInput formControlName="domicilio">
+      </mat-form-field>
+    </div>
+  </div>
+  <button type="submit" class="boton" mat-raised-button color="primary">Enviar</button>
+</form>
+
