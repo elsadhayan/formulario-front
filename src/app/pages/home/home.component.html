@@ -1,16 +1,15 @@
+<!-- Carrusel -->
 <ngx-slick-carousel class="carrusel" [config]="slideConfig">
   <div ngxSlickItem *ngFor="let img of imagenes" class="slide">
     <img [src]="img" alt="Carrusel" />
   </div>
 </ngx-slick-carousel>
 
-<h2 class="titulo-noticias">NOTICIAS</h2>
-<button class="btn btn-success" [routerLink]="['/ping-laravel']">
-  Verificar conexión con Laravel
-</button>
+<!-- Título -->
 
 
-<div class="card-container">
+<!-- Grid con 6 cards (3 arriba, 3 abajo) -->
+<div class="noticias-grid">
   <mat-card class="noticia-card" *ngFor="let noticia of noticias">
     <img mat-card-image [src]="noticia.imagen" alt="Imagen noticia" />
     <mat-card-content>

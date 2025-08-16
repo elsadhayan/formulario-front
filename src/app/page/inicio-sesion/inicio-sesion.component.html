@@ -1,4 +1,4 @@
-
+<!-- inicio-sesion.component.html -->
 <div class="contenedor-login">
   <div class="lado-logo">
     <img src="assets/Verde.png" alt="Logotipo" class="logo-huiztli" />
@@ -12,7 +12,13 @@
       <mat-form-field appearance="outline">
         <mat-label class="campos">CURP</mat-label>
         <mat-icon matPrefix>person</mat-icon>
-        <input matInput formControlName="curp" />
+        <input matInput formControlName="curp" maxlength="18" />
+        <mat-error *ngIf="loginForm.get('curp')?.invalid && loginForm.get('curp')?.touched">
+          <span *ngIf="loginForm.get('curp')?.errors?.['required']">CURP requerida.</span>
+          <span *ngIf="loginForm.get('curp')?.errors?.['curpInvalid']">
+            {{ loginForm.get('curp')?.errors?.['curpInvalid']?.message }}
+          </span>
+        </mat-error>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -22,6 +28,9 @@
         <button mat-icon-button matSuffix type="button" tabindex="-1">
           <mat-icon>visibility</mat-icon>
         </button>
+        <mat-error *ngIf="loginForm.get('contrasena')?.invalid && loginForm.get('contrasena')?.touched">
+          Contraseña requerida.
+        </mat-error>
       </mat-form-field>
 
       <button mat-raised-button class="btn-login" type="submit">Iniciar sesión</button>
@@ -35,4 +44,3 @@
 <button mat-stroked-button type="button" (click)="probarConexion()" class="btn-prueba-conexion">
   Probar conexión con el backend
 </button>
-

@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   standalone: true,
   selector: 'app-home',
-  imports: [CommonModule, SlickCarouselModule,MatCardModule,RouterLink],
+  imports: [CommonModule, SlickCarouselModule,MatCardModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -19,6 +20,8 @@ export class HomeComponent {
     'assets/ba4.png'
   ];
 
+  noticias: any[]=[];
+
 
   slideConfig = {
     slidesToShow: 1,
@@ -29,33 +32,18 @@ export class HomeComponent {
     arrows: false
   };
 
-  noticias = [
-  {
-    imagen: 'assets/card.png',
-    descripcion: 'Evento cultural de danza tradicional'
-  },
-  {
-    imagen: 'assets/card2.png',
-    descripcion: 'Exposición artística infantil'
-  },
-   {
-    imagen: 'assets/card2.png',
-    descripcion: 'Exposición artística infantil'
-  },
-   {
-    imagen: 'assets/card2.png',
-    descripcion: 'Exposición artística infantil'
-  },
-   {
-    imagen: 'assets/card2.png',
-    descripcion: 'Exposición artística infantil'
-  },
-   {
-    imagen: 'assets/card2.png',
-    descripcion: 'Exposición artística infantil'
-  },
+  constructor(private http: HttpClient) {}
 
+  ngOnInit(): void {
+    this.cargarNoticias();
+  }
 
-];
+  cargarNoticias(): void {
+    this.http.get<any[]>('http://localhost:8000/api/noticias') // Ajusta la URL si usas otra
+      .subscribe({
+        next: (data) => this.noticias = data,
+        error: (err) => console.error('Error al cargar noticias', err)
+      });
+  }
 
 }

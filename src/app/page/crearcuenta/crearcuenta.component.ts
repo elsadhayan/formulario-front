@@ -1,3 +1,4 @@
+// crearcuenta.component.ts
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -9,16 +10,23 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth.service';
 import { HttpClient } from '@angular/common/http';
 import { MatOption, MatSelect } from '@angular/material/select';
+import { CustomValidators } from '../../validators';
+// Importar validadores
 
 @Component({
-  standalone:true,
+  standalone: true,
   selector: 'app-crearcuenta',
-  imports:[CommonModule,
+  imports: [
+    CommonModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
-    MatButtonModule, MatOption,RouterLink,MatSelect],
+    MatButtonModule,
+    MatOption,
+    RouterLink,
+    MatSelect
+  ],
   templateUrl: './crearcuenta.component.html',
   styleUrl: './crearcuenta.component.css'
 })
@@ -31,26 +39,36 @@ export class CrearcuentaComponent {
     private router: Router
   ) {
     this.registerForm = this.fb.group({
-      curp: ['', Validators.required],
-      contrasena: ['', Validators.required],
-      confirmarContrasena: ['', Validators.required],
-      role: ['', Validators.required] // nuevo campo
+      role: ['', Validators.required],
+      curp: ['', [
+        Validators.required,
+        CustomValidators.curpValidator()
+      ]],
+      contrasena: ['', [
+        Validators.required,
+        CustomValidators.passwordValidator()
+      ]],
+      confirmarContrasena: ['', Validators.required]
+    }, {
+      validators: CustomValidators.passwordMatchValidator('contrasena', 'confirmarContrasena')
     });
   }
 
   onRegister() {
-    const {role, curp, contrasena, confirmarContrasena } = this.registerForm.value;
 
-    if (contrasena !== confirmarContrasena) {
-      alert('Las contraseñas no coinciden');
+    this.registerForm.markAllAsTouched();
+
+    if (this.registerForm.invalid) {
+      alert('Por favor, corrige los errores en el formulario');
       return;
     }
 
+    const { role, curp, contrasena } = this.registerForm.value;
+
     this.http.post('http://127.0.0.1:8000/api/registro', {
       role,
-      curp,
-      contrasena,
-
+      curp: curp.toUpperCase(),
+      contrasena
     }).subscribe({
       next: () => {
         alert('Cuenta creada exitosamente');
